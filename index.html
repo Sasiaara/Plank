@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="தினசரி பிளாங்க் உடற்பயிற்சி, வரலாறு மற்றும் சாதனைகள் PWA ஆப்" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="description" content="தினசரி பிளாங்க் பயிற்சி, வரலாறு மற்றும் சாதனைகள்" />
 
-  <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Daily Plank" />
 
-  <title>Daily Plank - பிளாங்க் பயிற்சி</title>
+  <title>Daily Plank</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-light: #334155;
+      --bg: #090d16;
+      --surface: #121826;
+      --surface-2: #1c2538;
+      --border: rgba(255, 255, 255, 0.08);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #10b981;
-      --accent: #38bdf8;
-      --gold: #f59e0b;
+      --primary: #22c55e;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -37,41 +37,57 @@
 
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Tamil', sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
     }
 
-    .app-container {
+    .app {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 76px;
-      position: relative;
+      padding-bottom: 82px;
     }
 
-    header {
-      padding: 16px 18px 12px;
+    /* Top Header */
+    .topbar {
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    header h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
+    .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .header-actions {
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .top-right {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -79,103 +95,160 @@
 
     .install-btn {
       display: none;
-      align-items: center;
-      gap: 4px;
       background: var(--primary);
       color: #052e16;
       border: none;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .streak-pill {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--gold);
-      padding: 6px 11px;
+    .streak-badge {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
+    /* Views */
     .view {
       display: none;
-      padding: 18px 18px 24px;
-      flex: 1;
-      animation: fadeIn 0.25s ease;
+      padding: 16px 18px 24px;
+      animation: fadeUp 0.22s ease;
     }
 
     .view.active { display: block; }
 
-    @keyframes fadeIn {
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .today-summary {
+    /* 7-Day Strip */
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .week-title {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .day-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .day-circle.done {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .day-circle.today {
+      border-color: var(--cyan);
+    }
+
+    /* Summary Cards */
+    .summary-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .stat-card {
-      background: var(--card);
-      padding: 14px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px;
     }
 
-    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--text); }
-    .stat-value.highlight { color: var(--primary); }
-    .stat-value.gold { color: var(--gold); }
+    .card-label { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .card-val { font-size: 1.35rem; font-weight: 800; }
+    .c-green { color: var(--primary); }
+    .c-amber { color: var(--amber); }
+    .c-cyan { color: var(--cyan); }
 
-    .target-section { margin-bottom: 22px; }
-    .section-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+    /* Target Chips */
+    .chips-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
 
-    .target-chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
     }
 
     .chip {
-      flex: 1;
-      min-width: 58px;
-      padding: 9px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--card-light);
-      background: var(--card);
+      padding: 9px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
     }
 
     .chip.active {
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(34, 197, 94, 0.16);
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .timer-wrapper {
+    /* Timer Ring */
+    .timer-box {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 10px 0 24px;
+      justify-content: center;
+      margin: 6px 0 22px;
     }
 
-    .ring-container {
+    .ring-wrap {
       position: relative;
-      width: 230px;
-      height: 230px;
+      width: 226px;
+      height: 226px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -187,159 +260,233 @@
       transform: rotate(-90deg);
     }
 
-    .ring-bg { fill: none; stroke: var(--card); stroke-width: 12; }
-
-    .ring-progress {
+    .ring-track {
       fill: none;
-      stroke: var(--primary);
-      stroke-width: 12;
-      stroke-linecap: round;
-      stroke-dasharray: 628.32;
-      stroke-dashoffset: 628.32;
-      transition: stroke-dashoffset 0.25s linear, stroke 0.3s;
+      stroke: var(--surface-2);
+      stroke-width: 13;
     }
 
-    .ring-progress.goal-met { stroke: var(--gold); }
+    .ring-fill {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 13;
+      stroke-linecap: round;
+      stroke-dasharray: 615.75;
+      stroke-dashoffset: 615.75;
+      transition: stroke-dashoffset 0.2s linear, stroke 0.3s;
+    }
 
-    .timer-display { text-align: center; z-index: 2; }
-    .time-text {
+    .ring-fill.goal-done { stroke: var(--amber); }
+
+    .timer-center { text-align: center; z-index: 2; }
+
+    .timer-num {
       font-size: 3.1rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
+      line-height: 1.1;
     }
 
-    .goal-status { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .goal-status.done { color: var(--gold); font-weight: 700; }
+    .timer-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
 
-    .controls { display: flex; gap: 12px; width: 100%; margin-bottom: 18px; }
+    .timer-sub.goal-done {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
 
     .btn {
       flex: 1;
-      padding: 15px 18px;
-      border-radius: 14px;
       border: none;
-      font-size: 1rem;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: 15px 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       transition: transform 0.1s, opacity 0.2s;
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #052e16; }
-    .btn-pause { background: var(--gold); color: #451a03; }
-    .btn-save { background: var(--accent); color: #082f49; }
-    .btn-reset { background: var(--card); color: var(--muted); flex: 0.45; border: 1px solid var(--card-light); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-start { background: var(--primary); color: #052e16; }
+    .btn-pause { background: var(--amber); color: #451a03; }
+    .btn-save { background: var(--cyan); color: #083344; }
+    .btn-reset { background: var(--surface-2); color: var(--text); flex: 0.42; }
 
-    .tip-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+    .tip {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.2);
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 0.82rem;
-      color: #bae6fd;
+      font-size: 0.8rem;
+      color: #cffafe;
       line-height: 1.5;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
-    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    /* History */
+    .stats-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .list-head h2 { font-size: 0.95rem; font-weight: 700; }
 
     .clear-btn {
-      background: transparent;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       color: var(--danger);
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .history-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .history-item {
-      background: var(--card);
-      padding: 14px;
+    .h-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
+      padding: 13px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .history-left { display: flex; flex-direction: column; gap: 4px; }
-    .history-date { font-size: 0.92rem; font-weight: 600; }
-    .history-sub { font-size: 0.78rem; color: var(--muted); }
-    .history-right { display: flex; align-items: center; gap: 12px; }
-    .history-duration { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
-    .del-item-btn { background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 4px; }
+    .h-date { font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+    .h-meta { font-size: 0.76rem; color: var(--muted); }
+    .h-right { display: flex; align-items: center; gap: 12px; }
+    .h-dur { font-size: 1.08rem; font-weight: 800; color: var(--primary); }
+    .h-del { background: none; border: none; font-size: 1.1rem; cursor: pointer; opacity: 0.7; }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      background: var(--card);
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      font-size: 0.9rem;
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
       line-height: 1.6;
     }
 
-    .ach-progress-card {
-      background: var(--card);
-      padding: 16px;
+    /* Achievements */
+    .ach-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 15px;
+      margin-bottom: 16px;
     }
 
-    .ach-progress-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
-    .progress-bar-bg { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--gold)); width: 0%; transition: width 0.4s ease; }
+    .ach-sum-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-    .ach-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-bg {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--amber));
+      transition: width 0.35s ease;
+    }
+
+    .ach-list { display: flex; flex-direction: column; gap: 10px; }
 
     .ach-card {
-      background: var(--card);
-      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
+      padding: 13px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      opacity: 0.52;
-      transition: all 0.3s;
+      gap: 12px;
+      opacity: 0.65;
     }
 
     .ach-card.unlocked {
       opacity: 1;
       border-color: rgba(245, 158, 11, 0.45);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), var(--card));
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), var(--surface));
     }
 
-    .ach-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--bg);
+    .ach-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       flex-shrink: 0;
     }
 
-    .ach-card.unlocked .ach-icon { background: rgba(245, 158, 11, 0.2); }
-    .ach-info { flex: 1; }
-    .ach-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
-    .ach-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
-    .ach-badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
-    .ach-badge.locked { background: var(--card-light); color: var(--muted); }
-    .ach-badge.done { background: var(--gold); color: #451a03; }
+    .ach-card.unlocked .ach-ico { background: rgba(245, 158, 11, 0.2); }
+    .ach-body { flex: 1; min-width: 0; }
+    .ach-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 2px; }
+    .ach-desc { font-size: 0.76rem; color: var(--muted); margin-bottom: 7px; }
 
+    .mini-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .ach-card.unlocked .mini-bar-fill { background: var(--amber); }
+
+    .mini-text {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -347,15 +494,15 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(30, 41, 59, 0.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
       display: flex;
-      padding: 8px 6px 10px;
-      z-index: 50;
+      padding: 8px 6px 12px;
+      z-index: 30;
     }
 
-    .nav-btn {
+    .nav-item {
       flex: 1;
       background: none;
       border: none;
@@ -363,31 +510,31 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px;
     }
 
-    .nav-btn span.icon { font-size: 1.3rem; }
-    .nav-btn.active { color: var(--primary); }
+    .nav-item span.ico { font-size: 1.25rem; }
+    .nav-item.active { color: var(--primary); }
 
+    /* Toast */
     .toast {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: var(--card);
-      color: var(--text);
+      transform: translateX(-50%) translateY(-120px);
+      background: var(--surface-2);
       border: 1px solid var(--primary);
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 99;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      z-index: 100;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s ease;
       max-width: 90%;
       text-align: center;
     }
@@ -396,119 +543,127 @@
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header>
-      <h1>💪 Daily Plank</h1>
-      <div class="header-actions">
-        <button class="install-btn" id="installAppBtn">📲 Install</button>
-        <div class="streak-pill" id="headerStreak">🔥 0 நாட்கள்</div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <h1>Daily Plank</h1>
+      </div>
+      <div class="top-right">
+        <button class="install-btn" id="installBtn">📲 Install</button>
+        <div class="streak-badge" id="topStreak">🔥 0 நாட்கள்</div>
       </div>
     </header>
 
     <!-- TAB 1: DAILY PLANK -->
-    <main id="view-plank" class="view active">
-      <div class="today-summary">
-        <div class="stat-card">
-          <div class="stat-label">இன்றைய மொத்த நேரம்</div>
-          <div class="stat-value highlight" id="todayTotalText">00:00</div>
+    <main id="tab-plank" class="view active">
+      <div class="week-card">
+        <div class="week-title">
+          <span>கடந்த 7 நாட்கள்</span>
+          <span id="weekCountLabel">0 / 7 நாட்கள்</span>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">இன்றைய பயிற்சிகள்</div>
-          <div class="stat-value" id="todayCountText">0 முறை</div>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+
+      <div class="summary-row">
+        <div class="card">
+          <div class="card-label">இன்றைய நேரம்</div>
+          <div class="card-val c-green" id="todayTimeEl">00:00</div>
+        </div>
+        <div class="card">
+          <div class="card-label">இன்றைய பயிற்சி</div>
+          <div class="card-val" id="todayCountEl">0 முறை</div>
         </div>
       </div>
 
-      <div class="target-section">
-        <div class="section-title">இலக்கு நேரம் (Target Time) தேர்வு செய்க:</div>
-        <div class="target-chips" id="targetChips">
-          <button class="chip" data-sec="30">30s</button>
-          <button class="chip active" data-sec="60">60s</button>
-          <button class="chip" data-sec="90">90s</button>
-          <button class="chip" data-sec="120">2m</button>
-          <button class="chip" data-sec="0">Free</button>
-        </div>
+      <div class="chips-label">இலக்கு நேரம் (Target):</div>
+      <div class="chips" id="chipsContainer">
+        <button class="chip" data-sec="30">30s</button>
+        <button class="chip" data-sec="45">45s</button>
+        <button class="chip active" data-sec="60">60s</button>
+        <button class="chip" data-sec="90">90s</button>
+        <button class="chip" data-sec="120">2m</button>
+        <button class="chip" data-sec="0">Free</button>
       </div>
 
-      <div class="timer-wrapper">
-        <div class="ring-container">
-          <svg class="ring-svg" width="230" height="230" viewBox="0 0 230 230">
-            <circle class="ring-bg" cx="115" cy="115" r="100"></circle>
-            <circle class="ring-progress" id="ringProgress" cx="115" cy="115" r="100"></circle>
+      <div class="timer-box">
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="226" height="226" viewBox="0 0 226 226">
+            <circle class="ring-track" cx="113" cy="113" r="98"></circle>
+            <circle class="ring-fill" id="ringFill" cx="113" cy="113" r="98"></circle>
           </svg>
-          <div class="timer-display">
-            <div class="time-text" id="timerText">00:00</div>
-            <div class="goal-status" id="goalStatus">இலக்கு: 01:00</div>
+          <div class="timer-center">
+            <div class="timer-num" id="timerNum">00:00</div>
+            <div class="timer-sub" id="timerSub">இலக்கு: 01:00</div>
           </div>
         </div>
       </div>
 
       <div class="controls">
-        <button class="btn btn-primary" id="startPauseBtn">▶ தொடங்கு</button>
+        <button class="btn btn-start" id="startBtn">▶ தொடங்கு</button>
         <button class="btn btn-save" id="saveBtn" disabled>✓ சேமி</button>
         <button class="btn btn-reset" id="resetBtn" disabled>↺</button>
       </div>
 
-      <div class="tip-box">
-        <strong>சரியான நிலை (Plank Form):</strong> தலை முதல் குதிகால் வரை உடல் நேர்க்கோட்டில் இருக்க வேண்டும். இடுப்பைத் தாழ்த்தாமலும், அதிகமாக உயர்த்தாமலும் வயிற்றுத் தசைகளை இறுக்கிப் பிடித்துச் சுவாசிக்கவும்.
+      <div class="tip">
+        💡 <strong>குறிப்பு:</strong> உடல் நேர்க்கோட்டில் இருக்க வேண்டும். வயிற்றை இறுக்கிப் பிடித்துச் சீராகச் சுவாசிக்கவும்.
       </div>
     </main>
 
     <!-- TAB 2: HISTORY -->
-    <section id="view-history" class="view">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">மொத்தப் பயிற்சிகள்</div>
-          <div class="stat-value" id="histTotalSessions">0</div>
+    <section id="tab-history" class="view">
+      <div class="stats-2x2">
+        <div class="card">
+          <div class="card-label">மொத்தப் பயிற்சிகள்</div>
+          <div class="card-val" id="hTotalCount">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">மொத்த நேரம்</div>
-          <div class="stat-value highlight" id="histTotalTime">00:00</div>
+        <div class="card">
+          <div class="card-label">மொத்த நேரம்</div>
+          <div class="card-val c-green" id="hTotalTime">00:00</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">அதிகபட்ச நேரம் (Best)</div>
-          <div class="stat-value gold" id="histBestTime">00:00</div>
+        <div class="card">
+          <div class="card-label">சாதனை நேரம் (Best)</div>
+          <div class="card-val c-amber" id="hBestTime">00:00</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">தொடர் நாட்கள் (Streak)</div>
-          <div class="stat-value" id="histStreak">0</div>
+        <div class="card">
+          <div class="card-label">தொடர் நாட்கள் (Streak)</div>
+          <div class="card-val c-cyan" id="hStreak">0</div>
         </div>
       </div>
 
-      <div class="history-header">
-        <div class="section-title" style="margin:0;">பயிற்சி வரலாறு</div>
-        <button class="clear-btn" id="clearHistoryBtn">அனைத்தையும் அழி</button>
+      <div class="list-head">
+        <h2>பயிற்சி வரலாறு</h2>
+        <button class="clear-btn" id="clearBtn">அனைத்தையும் அழி</button>
       </div>
-
       <div class="history-list" id="historyList"></div>
     </section>
 
     <!-- TAB 3: ACHIEVEMENTS -->
-    <section id="view-achievements" class="view">
-      <div class="ach-progress-card">
-        <div class="ach-progress-top">
+    <section id="tab-achievements" class="view">
+      <div class="ach-summary">
+        <div class="ach-sum-top">
           <span>சாதனை முன்னேற்றம்</span>
-          <span id="achCountLabel">0 / 8</span>
+          <span id="achOverallText">0 / 8</span>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="achProgressFill"></div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="achOverallBar"></div>
         </div>
       </div>
-
       <div class="ach-list" id="achList"></div>
     </section>
 
-    <!-- BOTTOM NAVIGATION -->
+    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="plank">
-        <span class="icon">⏱️</span>
+      <button class="nav-item active" data-view="plank">
+        <span class="ico">⏱️</span>
         <span>Daily Plank</span>
       </button>
-      <button class="nav-btn" data-tab="history">
-        <span class="icon">📅</span>
+      <button class="nav-item" data-view="history">
+        <span class="ico">📅</span>
         <span>History</span>
       </button>
-      <button class="nav-btn" data-tab="achievements">
-        <span class="icon">🏆</span>
+      <button class="nav-item" data-view="achievements">
+        <span class="ico">🏆</span>
         <span>Achievements</span>
       </button>
     </nav>
@@ -518,184 +673,159 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'daily_plank_app_v1';
-      const CIRCUMFERENCE = 2 * Math.PI * 100;
+      const STORAGE_KEY = 'daily_plank_pwa_v2';
+      const CIRCUMFERENCE = 2 * Math.PI * 98;
+      const TAMIL_DAYS = ['ஞா', 'தி', 'செ', 'பு', 'வி', 'வெ', 'ச'];
 
-      const ACHIEVEMENTS_DEF = [
-        { id: 'first_plank', icon: '🌱', title: 'முதல் அடி (First Step)', desc: 'முதல் முறையாகப் பிளாங்க் பயிற்சியை முடித்துச் சேமித்தல்.', check: (s) => s.totalSessions >= 1 },
-        { id: 'hold_30s', icon: '⚡', title: '30 நொடி வீரர் (30s Hold)', desc: 'ஒரே முயற்சியில் குறைந்தது 30 நொடிகள் பிளாங்க் செய்தல்.', check: (s) => s.bestTime >= 30 },
-        { id: 'hold_60s', icon: '🔥', title: '1 நிமிட சாம்பியன் (1 Min Hero)', desc: 'ஒரே முயற்சியில் 60 நொடிகள் தாக்குப்பிடித்தல்.', check: (s) => s.bestTime >= 60 },
-        { id: 'hold_120s', icon: '🛡️', title: '2 நிமிட இரும்பு மனிதன்', desc: 'ஒரே முயற்சியில் 2 நிமிடங்கள் (120s) பிளாங்க் செய்தல்.', check: (s) => s.bestTime >= 120 },
-        { id: 'streak_3', icon: '📆', title: '3 நாள் தொடர்ச்சி', desc: 'தொடர்ந்து 3 நாட்கள் விடாமல் பிளாங்க் செய்தல்.', check: (s) => s.bestStreak >= 3 },
-        { id: 'streak_7', icon: '👑', title: '7 நாள் வாரச் சாதனை', desc: 'தொடர்ந்து 7 நாட்கள் பிளாங்க் பயிற்சி செய்தல்.', check: (s) => s.bestStreak >= 7 },
-        { id: 'count_10', icon: '💪', title: '10 பயிற்சிகள் (Dedicated)', desc: 'மொத்தமாக 10 பிளாங்க் பயிற்சிகளை முடித்தல்.', check: (s) => s.totalSessions >= 10 },
-        { id: 'total_10m', icon: '🏆', title: '10 நிமிட மைல்கல்', desc: 'மொத்தமாக 10 நிமிடங்கள் (600s) பிளாங்க் செய்திருத்தல்.', check: (s) => s.totalTime >= 600 }
+      const ACHIEVEMENTS = [
+        { id: 's1', icon: '🌱', title: 'முதல் அடி', desc: 'முதல் பிளாங்க் பயிற்சியைச் சேமித்தல்', target: 1, unit: 'முறை', val: (s) => s.totalSessions },
+        { id: 't30', icon: '⚡', title: '30 நொடி வீரர்', desc: 'ஒரே முயற்சியில் 30 நொடிகள் தாக்குப்பிடித்தல்', target: 30, unit: 's', val: (s) => s.bestTime },
+        { id: 't60', icon: '🔥', title: '1 நிமிட சாம்பியன்', desc: 'ஒரே முயற்சியில் 60 நொடிகள் செய்தல்', target: 60, unit: 's', val: (s) => s.bestTime },
+        { id: 't120', icon: '🛡️', title: '2 நிமிட இரும்பு மனிதன்', desc: 'ஒரே முயற்சியில் 120 நொடிகள் செய்தல்', target: 120, unit: 's', val: (s) => s.bestTime },
+        { id: 'st3', icon: '📆', title: '3 நாள் தொடர்ச்சி', desc: 'தொடர்ந்து 3 நாட்கள் பயிற்சி செய்தல்', target: 3, unit: 'நாள்', val: (s) => s.bestStreak },
+        { id: 'st7', icon: '👑', title: '7 நாள் வாரச் சாதனை', desc: 'தொடர்ந்து 7 நாட்கள் பயிற்சி செய்தல்', target: 7, unit: 'நாள்', val: (s) => s.bestStreak },
+        { id: 's10', icon: '💪', title: '10 பயிற்சிகள்', desc: 'மொத்தமாக 10 முறை பிளாங்க் முடித்தல்', target: 10, unit: 'முறை', val: (s) => s.totalSessions },
+        { id: 'tot600', icon: '🏆', title: '10 நிமிட மைல்கல்', desc: 'மொத்தமாக 10 நிமிடங்கள் (600s) பிளாங்க் செய்தல்', target: 600, unit: 's', val: (s) => s.totalTime }
       ];
 
       let state = loadState();
-      let selectedTarget = 60;
-      let elapsedSeconds = 0;
+      let targetSec = 60;
+      let elapsedSec = 0;
       let isRunning = false;
-      let timerInterval = null;
-      let startTimestamp = 0;
-      let accumulatedMs = 0;
-      let goalReachedAlerted = false;
+      let timerId = null;
+      let startTs = 0;
+      let accMs = 0;
+      let alertedGoal = false;
       let audioCtx = null;
       let wakeLock = null;
       let deferredPrompt = null;
+      let clearConfirmArmed = false;
+      let clearConfirmTimer = null;
 
-      const installAppBtn = document.getElementById('installAppBtn');
-      const headerStreak = document.getElementById('headerStreak');
-      const todayTotalText = document.getElementById('todayTotalText');
-      const todayCountText = document.getElementById('todayCountText');
-      const targetChips = document.getElementById('targetChips');
-      const ringProgress = document.getElementById('ringProgress');
-      const timerText = document.getElementById('timerText');
-      const goalStatus = document.getElementById('goalStatus');
-      const startPauseBtn = document.getElementById('startPauseBtn');
-      const saveBtn = document.getElementById('saveBtn');
-      const resetBtn = document.getElementById('resetBtn');
+      const $ = (id) => document.getElementById(id);
 
-      const histTotalSessions = document.getElementById('histTotalSessions');
-      const histTotalTime = document.getElementById('histTotalTime');
-      const histBestTime = document.getElementById('histBestTime');
-      const histStreak = document.getElementById('histStreak');
-      const historyList = document.getElementById('historyList');
-      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-
-      const achCountLabel = document.getElementById('achCountLabel');
-      const achProgressFill = document.getElementById('achProgressFill');
-      const achList = document.getElementById('achList');
-      const toastEl = document.getElementById('toast');
-
-      // Register Service Worker for PWA
+      // Register Service Worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
 
-      // PWA Install Prompt
+      // Install Prompt
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        installAppBtn.style.display = 'inline-flex';
+        $('installBtn').style.display = 'inline-block';
       });
 
-      installAppBtn.addEventListener('click', async () => {
+      $('installBtn').addEventListener('click', async () => {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          installAppBtn.style.display = 'none';
-        }
+        const res = await deferredPrompt.userChoice;
+        if (res.outcome === 'accepted') $('installBtn').style.display = 'none';
         deferredPrompt = null;
       });
 
       window.addEventListener('appinstalled', () => {
-        installAppBtn.style.display = 'none';
-        deferredPrompt = null;
-        showToast('🎉 Daily Plank ஆப் Install செய்யப்பட்டது!');
+        $('installBtn').style.display = 'none';
+        toast('🎉 Daily Plank ஆப் Install செய்யப்பட்டது!');
       });
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (data && Array.isArray(data.history)) {
             return {
-              history: Array.isArray(parsed.history) ? parsed.history : [],
-              unlockedAchievements: Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : []
+              history: data.history,
+              unlocked: Array.isArray(data.unlocked) ? data.unlocked : []
             };
           }
         } catch (e) {}
-        return { history: [], unlockedAchievements: [] };
+        return { history: [], unlocked: [] };
       }
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      function getLocalDateStr(dateObj = new Date()) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+      function dateStr(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
-      function formatTime(totalSec) {
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       }
 
-      function formatReadableDate(dateStr, isoTime) {
-        const today = getLocalDateStr();
-        const yestDate = new Date();
-        yestDate.setDate(yestDate.getDate() - 1);
-        const yesterday = getLocalDateStr(yestDate);
-
-        let label = dateStr;
-        if (dateStr === today) label = 'இன்று';
-        else if (dateStr === yesterday) label = 'நேற்று';
+      function fmtDateLabel(ds, iso) {
+        const today = dateStr();
+        const y = new Date(); y.setDate(y.getDate() - 1);
+        const yest = dateStr(y);
+        let label = ds;
+        if (ds === today) label = 'இன்று';
+        else if (ds === yest) label = 'நேற்று';
         else {
-          const [y, m, d] = dateStr.split('-');
-          label = `${d}/${m}/${y}`;
+          const p = ds.split('-');
+          label = `${p[2]}/${p[1]}/${p[0]}`;
         }
-
-        let timeStr = '';
-        if (isoTime) {
-          timeStr = new Date(isoTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        if (iso) {
+          const t = new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          return `${label} • ${t}`;
         }
-        return timeStr ? `${label} • ${timeStr}` : label;
+        return label;
       }
 
-      function computeStats() {
-        const history = state.history;
-        const todayStr = getLocalDateStr();
-        let todayTotal = 0, todayCount = 0, totalTime = 0, bestTime = 0;
-        const uniqueDates = new Set();
+      function getStats() {
+        const today = dateStr();
+        let todayTime = 0, todayCount = 0, totalTime = 0, bestTime = 0;
+        const dates = new Set();
 
-        history.forEach((item) => {
+        state.history.forEach((item) => {
           totalTime += item.duration;
           if (item.duration > bestTime) bestTime = item.duration;
-          uniqueDates.add(item.date);
-          if (item.date === todayStr) {
-            todayTotal += item.duration;
-            todayCount += 1;
+          dates.add(item.date);
+          if (item.date === today) {
+            todayTime += item.duration;
+            todayCount++;
           }
         });
 
         let currentStreak = 0;
-        const checkDate = new Date();
-        if (!uniqueDates.has(getLocalDateStr(checkDate))) {
-          checkDate.setDate(checkDate.getDate() - 1);
-        }
-        while (uniqueDates.has(getLocalDateStr(checkDate))) {
+        const cur = new Date();
+        if (!dates.has(dateStr(cur))) cur.setDate(cur.getDate() - 1);
+        while (dates.has(dateStr(cur))) {
           currentStreak++;
-          checkDate.setDate(checkDate.getDate() - 1);
+          cur.setDate(cur.getDate() - 1);
         }
 
         let bestStreak = currentStreak;
-        const sortedDates = Array.from(uniqueDates).sort();
-        if (sortedDates.length > 0) {
-          let tempStreak = 1;
-          for (let i = 1; i < sortedDates.length; i++) {
-            const prev = new Date(sortedDates[i - 1] + 'T00:00:00');
-            const curr = new Date(sortedDates[i] + 'T00:00:00');
-            if (Math.round((curr - prev) / 86400000) === 1) {
-              tempStreak++;
-              if (tempStreak > bestStreak) bestStreak = tempStreak;
-            } else {
-              tempStreak = 1;
-            }
+        const sorted = Array.from(dates).sort();
+        if (sorted.length) {
+          let run = 1;
+          for (let i = 1; i < sorted.length; i++) {
+            const a = new Date(sorted[i - 1] + 'T00:00:00');
+            const b = new Date(sorted[i] + 'T00:00:00');
+            if (Math.round((b - a) / 86400000) === 1) {
+              run++;
+              if (run > bestStreak) bestStreak = run;
+            } else run = 1;
           }
         }
 
-        return { totalSessions: history.length, totalTime, bestTime, todayTotal, todayCount, currentStreak, bestStreak };
+        return {
+          totalSessions: state.history.length,
+          totalTime,
+          bestTime,
+          todayTime,
+          todayCount,
+          currentStreak,
+          bestStreak,
+          dates
+        };
       }
 
-      function playBeep(freq = 880, duration = 0.2) {
+      function beep(freq = 880, dur = 0.18) {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -703,77 +833,84 @@
           const gain = audioCtx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start();
-          osc.stop(audioCtx.currentTime + duration);
+          osc.stop(audioCtx.currentTime + dur);
         } catch (e) {}
       }
 
-      async function requestWakeLock() {
+      async function lockScreen() {
         try {
           if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen');
         } catch (e) {}
       }
 
-      function releaseWakeLock() {
+      function unlockScreen() {
         try {
           if (wakeLock) { wakeLock.release(); wakeLock = null; }
         } catch (e) {}
       }
 
       let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
       }
 
       function updateTimerUI() {
-        timerText.textContent = formatTime(elapsedSeconds);
-        if (selectedTarget > 0) {
-          const progress = Math.min(elapsedSeconds / selectedTarget, 1);
-          ringProgress.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-          if (elapsedSeconds >= selectedTarget) {
-            ringProgress.classList.add('goal-met');
-            goalStatus.textContent = '🎉 இலக்கு முடிந்தது! தொடரலாம்';
-            goalStatus.classList.add('done');
+        $('timerNum').textContent = fmtTime(elapsedSec);
+        const ring = $('ringFill');
+        const sub = $('timerSub');
+
+        if (targetSec > 0) {
+          const pct = Math.min(elapsedSec / targetSec, 1);
+          ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - pct);
+          if (elapsedSec >= targetSec) {
+            ring.classList.add('goal-done');
+            sub.classList.add('goal-done');
+            sub.textContent = '🎉 இலக்கு முடிந்தது!';
           } else {
-            ringProgress.classList.remove('goal-met');
-            goalStatus.textContent = `இலக்கு: ${formatTime(selectedTarget)}`;
-            goalStatus.classList.remove('done');
+            ring.classList.remove('goal-done');
+            sub.classList.remove('goal-done');
+            sub.textContent = `இலக்கு: ${fmtTime(targetSec)}`;
           }
         } else {
-          ringProgress.classList.remove('goal-met');
-          ringProgress.style.strokeDashoffset = isRunning ? 0 : CIRCUMFERENCE;
-          goalStatus.textContent = 'Free Mode (நேர வரம்பில்லை)';
-          goalStatus.classList.remove('done');
+          ring.classList.remove('goal-done');
+          sub.classList.remove('goal-done');
+          ring.style.strokeDashoffset = isRunning ? 0 : CIRCUMFERENCE;
+          sub.textContent = 'Free Mode (வரம்பில்லை)';
         }
-        saveBtn.disabled = elapsedSeconds < 1;
-        resetBtn.disabled = elapsedSeconds < 1 && !isRunning;
+
+        $('saveBtn').disabled = elapsedSec < 1;
+        $('resetBtn').disabled = elapsedSec < 1 && !isRunning;
       }
 
       function startTimer() {
         if (isRunning) return;
         isRunning = true;
-        startTimestamp = Date.now();
-        playBeep(660, 0.12);
-        requestWakeLock();
+        startTs = Date.now();
+        beep(660, 0.12);
+        lockScreen();
 
-        startPauseBtn.textContent = '⏸ இடைநிறுத்து';
-        startPauseBtn.classList.replace('btn-primary', 'btn-pause');
+        const btn = $('startBtn');
+        btn.textContent = '⏸ நிறுத்து';
+        btn.classList.remove('btn-start');
+        btn.classList.add('btn-pause');
 
-        timerInterval = setInterval(() => {
-          const newSecs = Math.floor((accumulatedMs + (Date.now() - startTimestamp)) / 1000);
-          if (newSecs !== elapsedSeconds) {
-            elapsedSeconds = newSecs;
-            if (selectedTarget > 0 && elapsedSeconds === selectedTarget && !goalReachedAlerted) {
-              goalReachedAlerted = true;
-              playBeep(987, 0.35);
-              setTimeout(() => playBeep(1174, 0.35), 180);
+        timerId = setInterval(() => {
+          const sec = Math.floor((accMs + (Date.now() - startTs)) / 1000);
+          if (sec !== elapsedSec) {
+            elapsedSec = sec;
+            if (targetSec > 0 && elapsedSec === targetSec && !alertedGoal) {
+              alertedGoal = true;
+              beep(987, 0.3);
+              setTimeout(() => beep(1174, 0.3), 180);
             }
             updateTimerUI();
           }
@@ -784,49 +921,52 @@
       function pauseTimer() {
         if (!isRunning) return;
         isRunning = false;
-        accumulatedMs += Date.now() - startTimestamp;
-        clearInterval(timerInterval);
-        releaseWakeLock();
+        accMs += Date.now() - startTs;
+        clearInterval(timerId);
+        unlockScreen();
 
-        startPauseBtn.textContent = '▶ தொடர்';
-        startPauseBtn.classList.replace('btn-pause', 'btn-primary');
+        const btn = $('startBtn');
+        btn.textContent = '▶ தொடர்';
+        btn.classList.remove('btn-pause');
+        btn.classList.add('btn-start');
         updateTimerUI();
       }
 
       function resetTimer() {
         isRunning = false;
-        clearInterval(timerInterval);
-        releaseWakeLock();
-        accumulatedMs = 0;
-        elapsedSeconds = 0;
-        goalReachedAlerted = false;
+        clearInterval(timerId);
+        unlockScreen();
+        accMs = 0;
+        elapsedSec = 0;
+        alertedGoal = false;
 
-        startPauseBtn.textContent = '▶ தொடங்கு';
-        startPauseBtn.classList.remove('btn-pause');
-        startPauseBtn.classList.add('btn-primary');
+        const btn = $('startBtn');
+        btn.textContent = '▶ தொடங்கு';
+        btn.classList.remove('btn-pause');
+        btn.classList.add('btn-start');
         updateTimerUI();
       }
 
       function saveWorkout() {
-        if (elapsedSeconds < 1) return;
+        if (elapsedSec < 1) return;
         if (isRunning) pauseTimer();
 
-        const record = {
+        const entry = {
           id: Date.now(),
-          date: getLocalDateStr(),
-          timestamp: new Date().toISOString(),
-          duration: elapsedSeconds,
-          target: selectedTarget
+          date: dateStr(),
+          iso: new Date().toISOString(),
+          duration: elapsedSec,
+          target: targetSec
         };
 
-        state.history.unshift(record);
-        const stats = computeStats();
-        const newlyUnlocked = [];
+        state.history.unshift(entry);
+        const stats = getStats();
+        const newly = [];
 
-        ACHIEVEMENTS_DEF.forEach((ach) => {
-          if (!state.unlockedAchievements.includes(ach.id) && ach.check(stats)) {
-            state.unlockedAchievements.push(ach.id);
-            newlyUnlocked.push(ach.title);
+        ACHIEVEMENTS.forEach((a) => {
+          if (!state.unlocked.includes(a.id) && a.val(stats) >= a.target) {
+            state.unlocked.push(a.id);
+            newly.push(a.title);
           }
         });
 
@@ -834,105 +974,150 @@
         resetTimer();
         renderAll();
 
-        if (newlyUnlocked.length > 0) {
-          playBeep(1046, 0.25);
-          showToast(`🏆 புதிய சாதனை: ${newlyUnlocked[0]}!`);
+        if (newly.length > 0) {
+          beep(1046, 0.25);
+          toast(`🏆 புதிய சாதனை: ${newly[0]}!`);
         } else {
-          showToast(`✅ ${formatTime(record.duration)} பயிற்சி சேமிக்கப்பட்டது!`);
+          toast(`✅ ${fmtTime(entry.duration)} பயிற்சி சேமிக்கப்பட்டது!`);
         }
       }
 
       function renderAll() {
-        const stats = computeStats();
-        headerStreak.textContent = `🔥 ${stats.currentStreak} நாட்கள்`;
-        todayTotalText.textContent = formatTime(stats.todayTotal);
-        todayCountText.textContent = `${stats.todayCount} முறை`;
+        const stats = getStats();
+        $('topStreak').textContent = `🔥 ${stats.currentStreak} நாட்கள்`;
+        $('todayTimeEl').textContent = fmtTime(stats.todayTime);
+        $('todayCountEl').textContent = `${stats.todayCount} முறை`;
 
-        histTotalSessions.textContent = stats.totalSessions;
-        histTotalTime.textContent = formatTime(stats.totalTime);
-        histBestTime.textContent = formatTime(stats.bestTime);
-        histStreak.textContent = `${stats.currentStreak} நாட்கள்`;
+        // Last 7 days strip
+        let weekHtml = '';
+        let weekDoneCount = 0;
+        const todayStr = dateStr();
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const ds = dateStr(d);
+          const isDone = stats.dates.has(ds);
+          if (isDone) weekDoneCount++;
+          const isToday = ds === todayStr;
+          weekHtml += `
+            <div class="day-pill">
+              <span>${TAMIL_DAYS[d.getDay()]}</span>
+              <div class="day-circle ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}">
+                ${isDone ? '✓' : d.getDate()}
+              </div>
+            </div>`;
+        }
+        $('weekGrid').innerHTML = weekHtml;
+        $('weekCountLabel').textContent = `${weekDoneCount} / 7 நாட்கள்`;
 
+        // History stats & list
+        $('hTotalCount').textContent = stats.totalSessions;
+        $('hTotalTime').textContent = fmtTime(stats.totalTime);
+        $('hBestTime').textContent = fmtTime(stats.bestTime);
+        $('hStreak').textContent = `${stats.currentStreak} நாட்கள்`;
+
+        const hList = $('historyList');
         if (state.history.length === 0) {
-          historyList.innerHTML = `<div class="empty-state">இன்னும் பயிற்சிகள் எதுவும் சேமிக்கப்படவில்லை.<br>Daily Plank பகுதியில் உங்கள் முதல் பயிற்சியைத் தொடங்குங்கள்! 💪</div>`;
-          clearHistoryBtn.style.display = 'none';
+          $('clearBtn').style.display = 'none';
+          hList.innerHTML = `<div class="empty-box">இன்னும் பயிற்சிகள் எதுவும் இல்லை.<br>Daily Plank பகுதியில் முதல் பயிற்சியைத் தொடங்குங்கள்! 💪</div>`;
         } else {
-          clearHistoryBtn.style.display = 'inline-block';
-          historyList.innerHTML = state.history.map((item) => {
-            const targetBadge = item.target > 0
-              ? (item.duration >= item.target ? `✅ இலக்கு (${item.target}s)` : `இலக்கு: ${item.target}s`)
+          $('clearBtn').style.display = 'inline-block';
+          hList.innerHTML = state.history.map((item) => {
+            const sub = item.target > 0
+              ? (item.duration >= item.target ? `✅ இலக்கு முடிந்தது (${item.target}s)` : `இலக்கு: ${item.target}s`)
               : 'Free Mode';
             return `
-              <div class="history-item">
-                <div class="history-left">
-                  <div class="history-date">${formatReadableDate(item.date, item.timestamp)}</div>
-                  <div class="history-sub">${targetBadge}</div>
+              <div class="h-item">
+                <div>
+                  <div class="h-date">${fmtDateLabel(item.date, item.iso)}</div>
+                  <div class="h-meta">${sub}</div>
                 </div>
-                <div class="history-right">
-                  <div class="history-duration">${formatTime(item.duration)}</div>
-                  <button class="del-item-btn" data-id="${item.id}" title="நீக்கு">🗑️</button>
+                <div class="h-right">
+                  <div class="h-dur">${fmtTime(item.duration)}</div>
+                  <button class="h-del" data-id="${item.id}" title="நீக்கு">🗑️</button>
                 </div>
               </div>`;
           }).join('');
         }
 
-        const unlockedCount = state.unlockedAchievements.length;
-        achCountLabel.textContent = `${unlockedCount} / ${ACHIEVEMENTS_DEF.length}`;
-        achProgressFill.style.width = `${(unlockedCount / ACHIEVEMENTS_DEF.length) * 100}%`;
+        // Achievements
+        const unCount = state.unlocked.length;
+        $('achOverallText').textContent = `${unCount} / ${ACHIEVEMENTS.length}`;
+        $('achOverallBar').style.width = `${(unCount / ACHIEVEMENTS.length) * 100}%`;
 
-        achList.innerHTML = ACHIEVEMENTS_DEF.map((ach) => {
-          const isUnlocked = state.unlockedAchievements.includes(ach.id);
+        $('achList').innerHTML = ACHIEVEMENTS.map((a) => {
+          const isUn = state.unlocked.includes(a.id);
+          const rawVal = a.val(stats);
+          const curVal = isUn ? a.target : Math.min(rawVal, a.target);
+          const pct = Math.min((curVal / a.target) * 100, 100);
           return `
-            <div class="ach-card ${isUnlocked ? 'unlocked' : ''}">
-              <div class="ach-icon">${ach.icon}</div>
-              <div class="ach-info">
-                <div class="ach-title">${ach.title}</div>
-                <div class="ach-desc">${ach.desc}</div>
+            <div class="ach-card ${isUn ? 'unlocked' : ''}">
+              <div class="ach-ico">${a.icon}</div>
+              <div class="ach-body">
+                <div class="ach-title">${a.title} ${isUn ? '✅' : ''}</div>
+                <div class="ach-desc">${a.desc}</div>
+                <div class="mini-bar-row">
+                  <div class="mini-bar-bg">
+                    <div class="mini-bar-fill" style="width:${pct}%"></div>
+                  </div>
+                  <span class="mini-text">${curVal} / ${a.target} ${a.unit}</span>
+                </div>
               </div>
-              <span class="ach-badge ${isUnlocked ? 'done' : 'locked'}">${isUnlocked ? 'முடிந்தது' : 'பூட்டு'}</span>
             </div>`;
         }).join('');
       }
 
-      startPauseBtn.addEventListener('click', () => isRunning ? pauseTimer() : startTimer());
-      saveBtn.addEventListener('click', saveWorkout);
-      resetBtn.addEventListener('click', resetTimer);
+      // Events
+      $('startBtn').addEventListener('click', () => isRunning ? pauseTimer() : startTimer());
+      $('saveBtn').addEventListener('click', saveWorkout);
+      $('resetBtn').addEventListener('click', resetTimer);
 
-      targetChips.addEventListener('click', (e) => {
+      $('chipsContainer').addEventListener('click', (e) => {
         const chip = e.target.closest('.chip');
         if (!chip) return;
-        if (isRunning) { showToast('இலக்கை மாற்ற டைமரை இடைநிறுத்தவும்'); return; }
+        if (isRunning) { toast('இலக்கை மாற்ற டைமரை நிறுத்தவும்'); return; }
         document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        selectedTarget = Number(chip.dataset.sec);
-        goalReachedAlerted = selectedTarget > 0 && elapsedSeconds >= selectedTarget;
+        targetSec = Number(chip.dataset.sec);
+        alertedGoal = targetSec > 0 && elapsedSec >= targetSec;
         updateTimerUI();
       });
 
-      historyList.addEventListener('click', (e) => {
-        const btn = e.target.closest('.del-item-btn');
-        if (!btn) return;
-        state.history = state.history.filter((item) => item.id !== Number(btn.dataset.id));
+      $('historyList').addEventListener('click', (e) => {
+        const del = e.target.closest('.h-del');
+        if (!del) return;
+        state.history = state.history.filter((i) => i.id !== Number(del.dataset.id));
         saveState();
         renderAll();
-        showToast('பதிவு நீக்கப்பட்டது');
+        toast('பதிவு நீக்கப்பட்டது');
       });
 
-      clearHistoryBtn.addEventListener('click', () => {
-        if (confirm('அனைத்துப் பயிற்சி வரலாற்றையும் அழிக்க வேண்டுமா?')) {
+      $('clearBtn').addEventListener('click', () => {
+        const btn = $('clearBtn');
+        if (!clearConfirmArmed) {
+          clearConfirmArmed = true;
+          btn.textContent = 'உறுதியாக அழிக்கவா?';
+          clearConfirmTimer = setTimeout(() => {
+            clearConfirmArmed = false;
+            btn.textContent = 'அனைத்தையும் அழி';
+          }, 3000);
+        } else {
+          clearTimeout(clearConfirmTimer);
+          clearConfirmArmed = false;
+          btn.textContent = 'அனைத்தையும் அழி';
           state.history = [];
           saveState();
           renderAll();
-          showToast('வரலாறு அழிக்கப்பட்டது');
+          toast('வரலாறு அழிக்கப்பட்டது');
         }
       });
 
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
+      document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-          document.getElementById(`view-${btn.dataset.tab}`).classList.add('active');
+          $(`tab-${btn.dataset.view}`).classList.add('active');
         });
       });
 
