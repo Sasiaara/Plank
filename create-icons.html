@@ -1,1 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:40px;">
+  <h2>Daily Plank PWA Icons</h2>
+  <button onclick="downloadIcon(192)" style="padding:12px 20px;font-size:16px;margin:8px;cursor:pointer;">Download icon-192.png</button>
+  <button onclick="downloadIcon(512)" style="padding:12px 20px;font-size:16px;margin:8px;cursor:pointer;">Download icon-512.png</button>
+  <script>
+    function downloadIcon(size) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
 
+      // Background
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, size, size);
+
+      // Ring
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = size * 0.08;
+      ctx.stroke();
+
+      // Text
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = `bold ${size * 0.22}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('PLANK', size / 2, size / 2);
+
+      const a = document.createElement('a');
+      a.download = `icon-${size}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>
